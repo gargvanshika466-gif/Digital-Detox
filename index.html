@@ -1,0 +1,384 @@
+
+<!doctype html>
+<html lang="en" data-theme="light">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#7BA98A" />
+        <meta name="description" content="Digital Detox — disconnect to reconnect. Offline tasks, mindful timers, and a coin-reward system to reduce screen time." />
+        <title>Digital Detox — Disconnect to Reconnect</title>
+
+        <!-- Favicon: inline SVG leaf -->
+        <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' x2='1' y1='0' y2='1'><stop offset='0' stop-color='%237BA98A'/><stop offset='1' stop-color='%23E8B07A'/></linearGradient></defs><path fill='url(%23g)' d='M52 8C28 8 12 24 12 44c0 4 1 8 2 12 4-12 14-22 28-26-12 6-20 16-22 28 4 1 8 2 12 2 20 0 36-16 36-40 0-4 0-8-2-12-4 0-9 0-14 0z'/></svg>" />
+
+        <!-- Google Fonts: Fraunces (display) + DM Sans (body) -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <noscript>You need to enable JavaScript to run Digital Detox.</noscript>
+
+        <!-- ============== HEADER / NAV ============== -->
+        <header class="nav" id="nav">
+            <a href="#home" class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" width="32" height="32">
+                        <defs>
+                            <linearGradient id="brandGrad" x1="0" x2="1" y1="0" y2="1">
+                                <stop offset="0" stop-color="var(--accent)"/>
+                                <stop offset="1" stop-color="var(--accent-2)"/>
+                            </linearGradient>
+                        </defs>
+                        <path fill="url(#brandGrad)" d="M52 8C28 8 12 24 12 44c0 4 1 8 2 12 4-12 14-22 28-26-12 6-20 16-22 28 4 1 8 2 12 2 20 0 36-16 36-40 0-4 0-8-2-12-4 0-9 0-14 0z"/>
+                    </svg>
+                </span>
+                <span class="brand-text">Digital<span class="brand-accent">Detox</span></span>
+            </a>
+
+            <nav class="nav-links" aria-label="Primary">
+                <a href="#home">Home</a>
+                <a href="#tasks">Tasks</a>
+                <a href="#dashboard">Progress</a>
+                <a href="#timer">Timer</a>
+                <a href="#about">About</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="coin-badge" title="Coin balance">
+                    <span class="coin-ico" aria-hidden="true">◉</span>
+                    <span id="coinCount">0</span>
+                </div>
+                <button class="icon-btn" id="settingsBtn" aria-label="Settings">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                </button>
+                <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- ============== HERO / HOME ============== -->
+        <main>
+            <section class="hero" id="home">
+                <div class="hero-grain" aria-hidden="true"></div>
+                <div class="hero-inner">
+                    <span class="kicker">a quiet rebellion against the scroll</span>
+                    <h1 class="hero-title">
+                        Disconnect <em>to</em><br/>Reconnect.
+                    </h1>
+                    <p class="hero-sub">
+                        Trade a few minutes of doom-scrolling for something real.
+                        Earn coins, build streaks, and rediscover the world beyond the glass.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#tasks" class="btn btn-primary">Start a detox →</a>
+                        <a href="#timer" class="btn btn-ghost">Just a timer</a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <div class="stat-num" id="heroCoin">0</div>
+                            <div class="stat-lbl">coins earned</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-num" id="heroStreak">0</div>
+                            <div class="stat-lbl">day streak</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-num" id="heroTasks">0</div>
+                            <div class="stat-lbl">tasks done</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-num" id="heroOffline">0m</div>
+                            <div class="stat-lbl">offline time</div>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="quote-card">
+                    <div class="quote-mark">“</div>
+                    <p id="dailyQuote">Almost everything will work again if you unplug it for a few minutes — including you.</p>
+                    <span id="dailyQuoteAuthor">— Anne Lamott</span>
+                </aside>
+            </section>
+
+            <!-- ============== TASKS ============== -->
+            <section class="section" id="tasks">
+                <div class="section-head">
+                    <span class="kicker">choose your detox</span>
+                    <h2>Pick a window. Pick a task.</h2>
+                    <p class="section-sub">Three depths of disconnection — each with ten guided activities and a short video to set the tone.</p>
+                </div>
+
+                <div class="tabs" role="tablist">
+                    <button class="tab is-active" data-tab="quick">
+                        <span class="tab-time">5–30 min</span>
+                        <span class="tab-name">Quick Detox</span>
+                        <span class="tab-coin">+5–10 ◉</span>
+                    </button>
+                    <button class="tab" data-tab="medium">
+                        <span class="tab-time">30–60 min</span>
+                        <span class="tab-name">Medium Detox</span>
+                        <span class="tab-coin">+15–25 ◉</span>
+                    </button>
+                    <button class="tab" data-tab="deep">
+                        <span class="tab-time">1–2 hours</span>
+                        <span class="tab-name">Deep Detox</span>
+                        <span class="tab-coin">+30–50 ◉</span>
+                    </button>
+                </div>
+
+                <div id="taskGrid" class="task-grid"></div>
+            </section>
+
+            <!-- ============== DASHBOARD ============== -->
+            <section class="section" id="dashboard">
+                <div class="section-head">
+                    <span class="kicker">your journey</span>
+                    <h2>Progress, quietly tracked.</h2>
+                </div>
+
+                <div class="dash-grid">
+                    <div class="dash-card big">
+                        <div class="dash-label">Coin Balance</div>
+                        <div class="dash-value" id="dashCoin">0</div>
+                        <div class="dash-meta">+<span id="dashCoinToday">0</span> today</div>
+                    </div>
+                    <div class="dash-card">
+                        <div class="dash-label">Daily Streak</div>
+                        <div class="dash-value"><span id="dashStreak">0</span><small>days</small></div>
+                        <div class="dash-meta" id="streakMeta">visit daily to keep the flame</div>
+                    </div>
+                    <div class="dash-card">
+                        <div class="dash-label">Tasks Completed</div>
+                        <div class="dash-value" id="dashTasks">0</div>
+                        <div class="dash-meta">all-time</div>
+                    </div>
+                    <div class="dash-card">
+                        <div class="dash-label">Time Offline</div>
+                        <div class="dash-value" id="dashOffline">0m</div>
+                        <div class="dash-meta">earned from completed tasks</div>
+                    </div>
+
+                    <div class="dash-card wide">
+                        <div class="weekly-head">
+                            <div>
+                                <div class="dash-label">Weekly Goal</div>
+                                <div class="dash-meta">resets every 7 days · <span id="weeklyResetIn">—</span></div>
+                            </div>
+                            <div class="weekly-edit">
+                                <label for="weeklyGoalInput">Goal:</label>
+                                <input type="number" id="weeklyGoalInput" min="1" max="100" value="10"/>
+                                <span>tasks</span>
+                            </div>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" id="weeklyBar"></div>
+                        </div>
+                        <div class="weekly-foot">
+                            <span><b id="weeklyDone">0</b> / <span id="weeklyGoalLabel">10</span> tasks this week</span>
+                            <span id="weeklyPct">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="dash-card wide">
+                        <div class="dash-label">Last 14 days</div>
+                        <div class="heat" id="heat"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============== TIMER ============== -->
+            <section class="section" id="timer">
+                <div class="section-head">
+                    <span class="kicker">focus mode</span>
+                    <h2>A timer with no notifications.</h2>
+                    <p class="section-sub">Pick a duration and put the phone face-down. We'll keep count.</p>
+                </div>
+
+                <div class="timer-wrap">
+                    <div class="timer-presets">
+                        <button class="preset is-active" data-min="5">5 min</button>
+                        <button class="preset" data-min="30">30 min</button>
+                        <button class="preset" data-min="60">1 hour</button>
+                        <button class="preset" data-min="120">2 hours</button>
+                    </div>
+
+                    <div class="timer-ring">
+                        <svg viewBox="0 0 220 220" width="280" height="280">
+                            <circle cx="110" cy="110" r="100" class="ring-bg"/>
+                            <circle cx="110" cy="110" r="100" class="ring-fg" id="ringFg"/>
+                        </svg>
+                        <div class="timer-display">
+                            <div id="timerText">05:00</div>
+                            <div class="timer-label" id="timerLabel">ready when you are</div>
+                        </div>
+                    </div>
+
+                    <div class="timer-controls">
+                        <button class="btn btn-primary" id="timerStart">Start</button>
+                        <button class="btn btn-ghost" id="timerPause">Pause</button>
+                        <button class="btn btn-ghost" id="timerReset">Reset</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============== ABOUT ============== -->
+            <section class="section about" id="about">
+                <div class="about-grid">
+                    <div>
+                        <span class="kicker">about</span>
+                        <h2>Built for the moments you almost missed.</h2>
+                        <p>
+                            Digital Detox is a small, friendly nudge — not another app demanding your attention.
+                            It's a simple coin-and-streak system that rewards you every time you choose
+                            <em>real life</em> over the infinite feed.
+                        </p>
+                        <p>
+                            No accounts. No tracking. Everything you do is saved locally on your device.
+                            Walk away whenever you'd like — your streak will be waiting.
+                        </p>
+                    </div>
+                    <div class="about-cards">
+                        <div class="about-card"><b>30 offline tasks</b><span>across three time windows</span></div>
+                        <div class="about-card"><b>Video guides</b><span>short tutorials, never ads</span></div>
+                        <div class="about-card"><b>Local-first</b><span>your data stays with you</span></div>
+                        <div class="about-card"><b>Free, forever</b><span>made as a love letter to attention</span></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ============== FOOTER ============== -->
+        <footer class="footer" id="footer">
+            <div class="footer-inner">
+                <div class="foot-brand">
+                    <div class="brand">
+                        <span class="brand-mark" aria-hidden="true">
+                            <svg viewBox="0 0 64 64" width="28" height="28">
+                                <path fill="currentColor" d="M52 8C28 8 12 24 12 44c0 4 1 8 2 12 4-12 14-22 28-26-12 6-20 16-22 28 4 1 8 2 12 2 20 0 36-16 36-40 0-4 0-8-2-12-4 0-9 0-14 0z"/>
+                            </svg>
+                        </span>
+                        <span class="brand-text">Digital<span class="brand-accent">Detox</span></span>
+                    </div>
+                    <p>Disconnect to reconnect. A small project for big presence.</p>
+                </div>
+
+                <div class="foot-col">
+                    <h4>About Us</h4>
+                    <p>We believe the best moments happen when the phone is somewhere else. Digital Detox is a free, open tool to help you spend a little less time staring and a little more time living.</p>
+                </div>
+
+                <div class="foot-col">
+                    <h4>Connect</h4>
+                    <ul class="foot-links">
+                        <li><a href="#" aria-label="Twitter">Twitter / X</a></li>
+                        <li><a href="#" aria-label="Instagram">Instagram</a></li>
+                        <li><a href="#" aria-label="GitHub">GitHub</a></li>
+                        <li><a href="#" aria-label="LinkedIn">LinkedIn</a></li>
+                    </ul>
+                </div>
+
+                <div class="foot-col">
+                    <h4>Contact</h4>
+                    <ul class="foot-contact">
+                        <li>📧 <a href="mailto:contact@digitaldetox.app">contact@digitaldetox.app</a></li>
+                        <li>📞 <a href="tel:+15550100">+1 (555) 010-0100</a></li>
+                        <li>🏠 123 Quiet Lane, Mindful City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© <span id="year"></span> Digital Detox. Crafted with stillness.</span>
+                <span>v1.0 · made for humans</span>
+            </div>
+        </footer>
+
+        <!-- ============== TASK MODAL ============== -->
+        <div class="modal" id="taskModal" role="dialog" aria-modal="true" aria-hidden="true">
+            <div class="modal-backdrop" data-close></div>
+            <div class="modal-card">
+                <button class="modal-close" data-close aria-label="Close">×</button>
+                <div class="modal-tag" id="modalTag">Quick · 10 min</div>
+                <h3 id="modalTitle">Task</h3>
+                <p id="modalDesc">Description.</p>
+                <div class="modal-video">
+                    <iframe id="modalVideo" title="Tutorial video" frameborder="0"
+                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" id="modalComplete">Mark as completed · +<span id="modalCoin">5</span> ◉</button>
+                    <button class="btn btn-ghost" data-close>Maybe later</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============== SETTINGS PANEL ============== -->
+        <div class="panel" id="settingsPanel" aria-hidden="true">
+            <div class="panel-backdrop" data-close-panel></div>
+            <div class="panel-card">
+                <div class="panel-head">
+                    <h3>Settings</h3>
+                    <button class="modal-close" data-close-panel aria-label="Close">×</button>
+                </div>
+
+                <div class="panel-row">
+                    <div>
+                        <div class="panel-label">Theme</div>
+                        <div class="panel-sub">Choose how Detox feels.</div>
+                    </div>
+                    <div class="theme-toggle" role="radiogroup">
+                        <button class="theme-opt" data-theme-set="light">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                            Light
+                        </button>
+                        <button class="theme-opt" data-theme-set="dark">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                            Dark
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel-row">
+                    <div>
+                        <div class="panel-label">Sound effects</div>
+                        <div class="panel-sub">A soft chime on task completion.</div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="soundToggle" checked />
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="panel-row">
+                    <div>
+                        <div class="panel-label">Animations</div>
+                        <div class="panel-sub">Coin pop & confetti when you complete tasks.</div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="animToggle" checked />
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="panel-row danger">
+                    <div>
+                        <div class="panel-label">Reset progress</div>
+                        <div class="panel-sub">Clears coins, streak, completed tasks.</div>
+                    </div>
+                    <button class="btn btn-danger" id="resetProgress">Reset all</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============== TOAST + COIN POP ============== -->
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        <div class="coin-pop" id="coinPop" aria-hidden="true"></div>
+
+        <script src="script.js"></script>
+    </body>
+</html>
